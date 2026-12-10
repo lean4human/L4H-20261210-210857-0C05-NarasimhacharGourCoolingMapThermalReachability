@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite-dimensional system satisfying the energy assumptions below and all density matrices $\\rho,\\sigma$, is every transition $\\rho\\mapsto\\sigma$ admitted by a cooling map also attainable by an exact low-temperature thermal operation with a finite ancilla?\n\nObservation S2.1 gives the reverse inclusion. This is the state-transition equivalence conjectured in Supplementary Section S2.F, with the ancilla prepared in the normalized projector onto its full ground eigenspace.",
+      "id": "state-transition",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (E : Fin d → ℝ), StrictMono E →\n    (∀ i j k l : Fin d, i < j → k < l → E j - E i = E l - E k →\n      i = k ∧ j = l) →\n    ∀ ρ σ : Matrix (Fin d) (Fin d) ℂ,\n      (ρ.PosSemidef ∧ Matrix.trace ρ = 1) →\n      (σ.PosSemidef ∧ Matrix.trace σ = 1) →\n      (∃ (n : ℕ) (K : Fin n → Matrix (Fin d) (Fin d) ℂ),\n        (∀ a, (K a).IsDiag ∨\n          ∃ j k : Fin d, j < k ∧ ∃ c : ℂ, K a = c • Matrix.single j k 1) ∧\n        (∑ a, (K a)ᴴ * K a) = 1 ∧\n        (∑ a, K a * ρ * (K a)ᴴ) = σ) →\n      ∃ (m : ℕ) (e : Fin m → ℝ) (U : Matrix.unitaryGroup (Fin d × Fin m) ℂ),\n        let G : Finset (Fin m) := by\n          classical\n          exact Finset.univ.filter (fun a => ∀ b, e a ≤ e b)\n        let bath : Matrix (Fin m) (Fin m) ℂ :=\n          Matrix.diagonal (fun a => if a ∈ G then (G.card : ℂ)⁻¹ else 0)\n        let H : Matrix (Fin d × Fin m) (Fin d × Fin m) ℂ :=\n          Matrix.diagonal (fun x => ((E x.1 + e x.2 : ℝ) : ℂ))\n        let V : Matrix (Fin d × Fin m) (Fin d × Fin m) ℂ := U\n        let joint := V * Matrix.kronecker ρ bath * Vᴴ\n        0 < m ∧ V * H = H * V ∧\n          (fun i j : Fin d => ∑ a : Fin m, joint (i, a) (j, a)) = σ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Work in the system energy eigenbasis with $E_1<\\cdots<E_d$ and pairwise distinct positive gaps $E_j-E_i$ for $i<j$. A density matrix is positive semidefinite and has trace one.",
+      "id": "system-spectrum",
+      "lean_fragment": "  ∀ (d : ℕ) (E : Fin d → ℝ), StrictMono E →\n    (∀ i j k l : Fin d, i < j → k < l → E j - E i = E l - E k →\n      i = k ∧ j = l) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Work in the system energy eigenbasis with $E_1<\\cdots<E_d$ and pairwise distinct positive gaps $E_j-E_i$ for $i<j$. A density matrix is positive semidefinite and has trace one.",
+      "id": "density-matrices",
+      "lean_fragment": "    ∀ ρ σ : Matrix (Fin d) (Fin d) ℂ,\n      (ρ.PosSemidef ∧ Matrix.trace ρ = 1) →\n      (σ.PosSemidef ∧ Matrix.trace σ = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A cooling map admits a finite family of Kraus operators $K_a$, each diagonal or of the form $c|j\\rangle\\langle k|$ with $c\\in\\mathbb C$ and $j<k$. The family must satisfy\n$$\n\\sum_a K_a^\\dagger K_a=I,\\qquad \\sum_a K_a\\rho K_a^\\dagger=\\sigma.\n$$",
+      "id": "cooling-kraus-transition",
+      "lean_fragment": "      (∃ (n : ℕ) (K : Fin n → Matrix (Fin d) (Fin d) ℂ),\n        (∀ a, (K a).IsDiag ∨\n          ∃ j k : Fin d, j < k ∧ ∃ c : ℂ, K a = c • Matrix.single j k 1) ∧\n        (∑ a, (K a)ᴴ * K a) = 1 ∧\n        (∑ a, K a * ρ * (K a)ᴴ) = σ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A thermal realization may choose any positive finite ancilla dimension $m$ and any real ancilla energies $e_1,\\dots,e_m$. Let $G=\\{a:e_a=\\min_b e_b\\}$, and let $P_G$ project onto the span of the ground energy eigenvectors. With $H_S=\\operatorname{diag}(E)$ and $H_A=\\operatorname{diag}(e)$, the realization uses a unitary $U$ satisfying\n$$\n[U,H_S\\otimes I+I\\otimes H_A]=0,\\qquad\n\\operatorname{Tr}_A\\!\\left(U\\left(\\rho\\otimes\\frac{P_G}{|G|}\\right)U^\\dagger\\right)=\\sigma.\n$$\nThe equality uses the full ground eigenspace, with arbitrary ground-state degeneracy. It takes the ground-space approximation in Eq. (S2.1) as an exact input state.",
+      "id": "ancilla-ground-state",
+      "lean_fragment": "      ∃ (m : ℕ) (e : Fin m → ℝ) (U : Matrix.unitaryGroup (Fin d × Fin m) ℂ),\n        let G : Finset (Fin m) := by\n          classical\n          exact Finset.univ.filter (fun a => ∀ b, e a ≤ e b)\n        let bath : Matrix (Fin m) (Fin m) ℂ :=\n          Matrix.diagonal (fun a => if a ∈ G then (G.card : ℂ)⁻¹ else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A thermal realization may choose any positive finite ancilla dimension $m$ and any real ancilla energies $e_1,\\dots,e_m$. Let $G=\\{a:e_a=\\min_b e_b\\}$, and let $P_G$ project onto the span of the ground energy eigenvectors. With $H_S=\\operatorname{diag}(E)$ and $H_A=\\operatorname{diag}(e)$, the realization uses a unitary $U$ satisfying\n$$\n[U,H_S\\otimes I+I\\otimes H_A]=0,\\qquad",
+      "id": "global-energy-conservation",
+      "lean_fragment": "        let H : Matrix (Fin d × Fin m) (Fin d × Fin m) ℂ :=\n          Matrix.diagonal (fun x => ((E x.1 + e x.2 : ℝ) : ℂ))\n        let V : Matrix (Fin d × Fin m) (Fin d × Fin m) ℂ := U\n        let joint := V * Matrix.kronecker ρ bath * Vᴴ\n        0 < m ∧ V * H = H * V ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n[U,H_S\\otimes I+I\\otimes H_A]=0,\\qquad\n\\operatorname{Tr}_A\\!\\left(U\\left(\\rho\\otimes\\frac{P_G}{|G|}\\right)U^\\dagger\\right)=\\sigma.\n$$\nThe equality uses the full ground eigenspace, with arbitrary ground-state degeneracy. It takes the ground-space approximation in Eq. (S2.1) as an exact input state.",
+      "id": "thermal-output",
+      "lean_fragment": "        let V : Matrix (Fin d × Fin m) (Fin d × Fin m) ℂ := U\n        let joint := V * Matrix.kronecker ρ bath * Vᴴ\n        0 < m ∧ V * H = H * V ∧\n          (fun i j : Fin d => ∑ a : Fin m, joint (i, a) (j, a)) = σ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-43a4a3cba992ea77926e3cb3d408ec58ffc95010",
+  "reading": {
+    "en": {
+      "contribution": "The target states the cooling-to-thermal implication between density-matrix transitions in the finite bath model with its normalized ground-space state.",
+      "credit": "Varun Narasimhachar and Gilad Gour posed Conjecture 1 and proved the thermal-to-cooling inclusion. Trureturing supplies the four-level disproof of the exact finite formulation.",
+      "motivation": "Cooling maps have a mathematical feasibility criterion. The conjecture asks whether it also characterizes exact low-temperature thermal reachability.",
+      "statement": "For every finite-dimensional system satisfying the energy assumptions below and all density matrices $\\rho,\\sigma$, is every transition $\\rho\\mapsto\\sigma$ admitted by a cooling map also attainable by an exact low-temperature thermal operation with a finite ancilla?\n\nObservation S2.1 gives the reverse inclusion. This is the state-transition equivalence conjectured in Supplementary Section S2.F, with the ancilla prepared in the normalized projector onto its full ground eigenspace.",
+      "title": "Narasimhachar–Gour Conjecture 1 on cooling-map state transitions"
+    },
+    "zh": {
+      "contribution": "形式化目标写明从冷却映射到热操作的逐态转移蕴含，热浴为有限维，初态取其整个基态空间的归一化投影。",
+      "credit": "Varun Narasimhachar 和 Gilad Gour 提出猜想 1 并证明从低温热操作到冷却映射的包含关系。Trureturing 提供精确有限维模型下的四能级否证。",
+      "motivation": "冷却映射有可直接检验的态转移判据。原猜想询问该判据能否刻画精确低温热操作的可达性。",
+      "statement": "对于满足下列能谱条件的任意有限维系统，以及任意密度矩阵 $\\rho,\\sigma$，若某个冷却映射可实现态转移 $\\rho\\mapsto\\sigma$，是否总存在一个使用有限维辅助系统的精确低温热操作实现同一态转移？\n\n补充材料的观察 S2.1 给出了反向包含关系。这就是补充材料 S2.F 节关于态转移可达性的等价猜想，其中辅助系统取整个基态本征空间上的归一化投影作为初态。",
+      "title": "Narasimhachar–Gour 猜想 1：冷却映射的态转移能否由低温热操作实现"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-210857-0C05-NarasimhacharGourCoolingMapThermalReachability",
+  "review_scope": {
+    "boundary_cases": "The system dimension zero has no trace-one state. Dimensions one and two are included, and all bath ground degeneracies are permitted.",
+    "correspondence": {
+      "conclusion": "For the given input and output there is a positive finite bath with arbitrary real energies and an energy-conserving unitary that realizes the same output exactly.",
+      "correspondence": "The universal and existential binders preserve the order of choices. Matrix units, the whole ground-space projector and the entrywise right partial trace give the stated operations.",
+      "definitions": "The definition in S2.A gives the diagonal and lowering Kraus operators. S1.B and equation (S2.1) supply the joint unitary, partial trace and low-temperature bath input.",
+      "hypotheses": "The system spectrum has distinct levels and distinct positive gaps. Both matrices are density matrices and a finite cooling Kraus family realizes their transition.",
+      "reviewer": "site-review-DI3BPv9O62KAz-bPyihHsbIB2yEuelq_L71NhLl8hjg",
+      "scope": "The equivalence follows from the targeted implication together with Observation S2.1. The target treats the normalized ground-space input as exact for finite baths.",
+      "source_statement": "Conjecture 1 in arXiv:1409.7740v3, Supplementary Section S2.F, p. S11, asks for equivalence with regard to feasibility of state transitions."
+    },
+    "dependencies": "The target uses Mathlib matrix notions. The relation to the source equivalence uses Observation S2.1. The fixed Trureturing theorem is cited separately for the disproof.",
+    "domains": "System and bath indices are finite, energies are real and the state and operator entries are complex. The bath dimension must be positive.",
+    "nonvacuity": "An identity Kraus operator, a one-dimensional bath and the identity unitary witness the identity transition of every density matrix in positive dimension.",
+    "preparer": "site-publication-43a4a3cba992ea77926e3cb3d408ec58ffc95010",
+    "reviewer": "site-review-DI3BPv9O62KAz-bPyihHsbIB2yEuelq_L71NhLl8hjg",
+    "source_sha256": "d1c1ad9a33fa38b4966271907c30cd8d2e14574f347bce28f1a685e336b5c116",
+    "target_digest": "04ddb8cfc76b7601bd9e852c5ee4f896db380167be214ee2079e384c0e7094ed"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Varun Narasimhachar",
+      "Gilad Gour"
+    ],
+    "locator": "arXiv:1409.7740v3, Supplementary Section S2.F, Cooling maps and thermal operations, Conjecture 1, p. S11 (PDF p. 18).",
+    "path": "README.md",
+    "prior_credit": "Narasimhachar and Gour proposed the state-transition conjecture and proved the inclusion of low-temperature thermal operations in cooling maps. The linked Trureturing theorem supplies a four-level counterexample in the exact finite ground-space model.",
+    "revision": "43a4a3cba992ea77926e3cb3d408ec58ffc95010",
+    "sha256": "d1c1ad9a33fa38b4966271907c30cd8d2e14574f347bce28f1a685e336b5c116"
+  },
+  "source_digest": "d1c1ad9a33fa38b4966271907c30cd8d2e14574f347bce28f1a685e336b5c116",
+  "sources": {
+    "README.md": {
+      "sha256": "d1c1ad9a33fa38b4966271907c30cd8d2e14574f347bce28f1a685e336b5c116"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder Kronecker\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (E : Fin d → ℝ), StrictMono E →\n    (∀ i j k l : Fin d, i < j → k < l → E j - E i = E l - E k →\n      i = k ∧ j = l) →\n    ∀ ρ σ : Matrix (Fin d) (Fin d) ℂ,\n      (ρ.PosSemidef ∧ Matrix.trace ρ = 1) →\n      (σ.PosSemidef ∧ Matrix.trace σ = 1) →\n      (∃ (n : ℕ) (K : Fin n → Matrix (Fin d) (Fin d) ℂ),\n        (∀ a, (K a).IsDiag ∨\n          ∃ j k : Fin d, j < k ∧ ∃ c : ℂ, K a = c • Matrix.single j k 1) ∧\n        (∑ a, (K a)ᴴ * K a) = 1 ∧\n        (∑ a, K a * ρ * (K a)ᴴ) = σ) →\n      ∃ (m : ℕ) (e : Fin m → ℝ) (U : Matrix.unitaryGroup (Fin d × Fin m) ℂ),\n        let G : Finset (Fin m) := by\n          classical\n          exact Finset.univ.filter (fun a => ∀ b, e a ≤ e b)\n        let bath : Matrix (Fin m) (Fin m) ℂ :=\n          Matrix.diagonal (fun a => if a ∈ G then (G.card : ℂ)⁻¹ else 0)\n        let H : Matrix (Fin d × Fin m) (Fin d × Fin m) ℂ :=\n          Matrix.diagonal (fun x => ((E x.1 + e x.2 : ℝ) : ℂ))\n        let V : Matrix (Fin d × Fin m) (Fin d × Fin m) ℂ := U\n        let joint := V * Matrix.kronecker ρ bath * Vᴴ\n        0 < m ∧ V * H = H * V ∧\n          (fun i j : Fin d => ∑ a : Fin m, joint (i, a) (j, a)) = σ\n",
+    "state": "preparing",
+    "target_digest": "04ddb8cfc76b7601bd9e852c5ee4f896db380167be214ee2079e384c0e7094ed"
+  },
+  "target_id": "proposition"
+}

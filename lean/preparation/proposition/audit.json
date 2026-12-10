@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The universal dimension includes one- and two-level systems. At dimension zero the density premises exclude all pairs.",
+      "clause": "state-transition",
+      "conclusion": "The proposition asserts that the given input reaches the given output through an exact thermal operation. Observation S2.1 supplies the reverse inclusion.",
+      "definitions": "Reachability through a cooling map means a Kraus family exists. Thermal reachability means a finite bath and a suitable unitary exist.",
+      "dependencies": "The implication uses the matrix definitions for cooling and thermal reachability and the reverse direction uses Observation S2.1 of the supplement.",
+      "hypotheses": "The forward implication assumes the energy restrictions, two density matrices and a cooling-map transition for the same input and output.",
+      "nonvacuity": "For a one-level system the unique density state has an identity cooling channel and a thermal realization with a one-dimensional bath.",
+      "quantifiers": "The target ranges over all finite systems, then over all pairs of density matrices. The thermal witness is chosen for each pair.",
+      "scope_and_credit": "Varun Narasimhachar and Gilad Gour posed the state-transition equivalence in Supplementary Section S2.F, Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-level system imposes no positive gap comparisons. A two-level system has exactly one positive gap.",
+      "clause": "system-spectrum",
+      "conclusion": "For these spectra the target asks whether cooling reachability implies thermal reachability. Negative differences have distinctness by reversing both pairs.",
+      "definitions": "StrictMono expresses increasing energies. The gap condition identifies both indices when two positive gaps agree.",
+      "dependencies": "Real order and subtraction interpret the assumptions in equations (S2.2) and (S2.3) in the energy eigenbasis.",
+      "hypotheses": "Strict increase makes every gap with lower index first positive. Paper equation (S2.3) distinguishes all nonzero ordered differences.",
+      "nonvacuity": "The spectrum with values 0, 1, 3 and 7 has six distinct positive gaps and satisfies the energy hypotheses.",
+      "quantifiers": "The energy function ranges over all real spectra on Fin d. The gap condition ranges over each pair of ordered level pairs.",
+      "scope_and_credit": "The two spectrum assumptions are stated by Narasimhachar and Gour in Supplementary Section S2.A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace of the empty matrix is zero. Pure states and density matrices with zero off-diagonal entries are in the stated domain.",
+      "clause": "density-matrices",
+      "conclusion": "The specified output density matrix must equal the thermal result for the given input density matrix.",
+      "definitions": "Each density premise combines positive semidefiniteness of the matrix with its trace being one.",
+      "dependencies": "The target uses Mathlib matrix positive semidefiniteness and trace. The entry restriction of Theorem S2.4 belongs to its criterion.",
+      "hypotheses": "The positivity and normalization premises apply separately to rho and sigma. The formal statement permits zero matrix entries.",
+      "nonvacuity": "Rank-one diagonal projectors give trace-one positive semidefinite matrices in every positive system dimension.",
+      "quantifiers": "Both the input and the output range over all complex square matrices on the given finite system basis.",
+      "scope_and_credit": "The original Conjecture 1 asks about feasibility of state transitions in general. Proposition S2.5 treats initial matrices with zero entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero Kraus operators are allowed. An empty family cannot satisfy completeness on a positive-dimensional system.",
+      "clause": "cooling-kraus-transition",
+      "conclusion": "Existence of this family establishes the cooling reachability premise. The resulting thermal realization can depend on the state pair.",
+      "definitions": "A matrix unit at row j and column k sends level k to level j. The other allowed class consists of diagonal Kraus matrices.",
+      "dependencies": "The two classes implement the cooling-map definition in S2.A. The Kraus sum yields complete positivity and completeness yields trace preservation.",
+      "hypotheses": "The sum of adjoint products is the identity. The sum of conjugations of the input matrix equals the specified output.",
+      "nonvacuity": "A single identity Kraus operator is diagonal and complete, so cooling reachability includes the identity transition.",
+      "quantifiers": "The premise chooses a finite Kraus family for the specified pair. Every member has its own allowed shape and coefficient.",
+      "scope_and_credit": "The cooling-map definition belongs to Narasimhachar and Gour. The Trureturing witness uses two diagonal Kraus operators.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-dimensional bath has one ground coordinate. If all bath energies agree, the normalized projector is the maximally mixed state.",
+      "clause": "ancilla-ground-state",
+      "conclusion": "The thermal bath input equals the normalized projector onto the entire ground eigenspace, as in the exact idealization of equation (S2.1).",
+      "definitions": "The ground indices are all global minimizers. The bath is diagonal with inverse ground-space cardinality on each ground index.",
+      "dependencies": "The finite minimum expressed by the universal comparisons and the diagonal projector use the bath energy eigenbasis.",
+      "hypotheses": "Positive finite dimension guarantees a ground index. Repeated bath energies and arbitrary ground degeneracy are allowed.",
+      "nonvacuity": "Every finite nonempty energy list has a minimum, so its ground-space cardinality gives a positive normalization factor.",
+      "quantifiers": "The thermal witness can choose any positive natural dimension and an arbitrary real energy for each bath coordinate.",
+      "scope_and_credit": "The ground-space state comes from equation (S2.1) of Narasimhachar and Gour. The preregistered reading uses it as an exact input.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A degenerate total energy permits mixing within its eigenspace, including degeneracies generated by the sum of the two spectra.",
+      "clause": "global-energy-conservation",
+      "conclusion": "The very same unitary that commutes with total energy is used to conjugate the system and bath input.",
+      "definitions": "The total Hamiltonian is diagonal with energy E(i) plus e(a) on each product coordinate. Commutation is the equality V H = H V.",
+      "dependencies": "The diagonal sum represents equation (S1.5). Equation (S1.6) is the equivalent vanishing of matrix entries between different total energies.",
+      "hypotheses": "The existential quantifier selects a member of Matrix.unitaryGroup and the conjunction imposes energy conservation.",
+      "nonvacuity": "The identity belongs to the unitary group and commutes with every total Hamiltonian, including spectra with degeneracies.",
+      "quantifiers": "For the chosen bath, one global unitary ranges over the product of the system and bath bases.",
+      "scope_and_credit": "The energy-preserving unitary is part of the original thermal-operation definition in Supplementary Section S1.B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The partial trace over a one-dimensional bath has one summand. Systems with no density states yield no transition obligation.",
+      "clause": "thermal-output",
+      "conclusion": "Every entry of the partial trace equals the corresponding entry of sigma, including coherences and populations.",
+      "definitions": "The joint output conjugates the tensor product by the unitary. The partial trace sums matching bath indices and keeps both system indices.",
+      "dependencies": "Mathlib matrix multiplication, conjugate transpose and Kronecker product implement the output in equation (S1.4).",
+      "hypotheses": "The equality uses the normalized full ground-space projector and the same positive finite bath and energy-conserving unitary.",
+      "nonvacuity": "A one-dimensional bath and the identity global unitary give the input state back and witness each identity transition.",
+      "quantifiers": "For each admitted state pair, the chosen bath and unitary must give the required equality of the full output matrix.",
+      "scope_and_credit": "The output formula comes from Narasimhachar and Gour. The upstream result refutes exact finite reachability for one four-level transition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a810618e9b3a2d16f429ebb8f188a4db4ce66e38d7ab86fc63e5dd32bf7b0064",
+  "repository": "lean4human/L4H-20261210-210857-0C05-NarasimhacharGourCoolingMapThermalReachability",
+  "reviewer_operation": "site-review-DI3BPv9O62KAz-bPyihHsbIB2yEuelq_L71NhLl8hjg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Supplementary Section S2.F states the full state-transition equivalence and explains that the thermal operation can be chosen for each transition. Observation S2.1 establishes the inclusion from thermal operations to cooling maps, so the other implication accounts for the open direction. Equations (S2.2) and (S2.3) fix the system spectrum, the definition in S2.A supplies the Kraus classes, and equations (S1.4) through (S1.7) give the thermal output and energy constraint. The frozen manuscript explicitly takes the normalized ground-space state in equation (S2.1) as exact in a finite bath. The audited clauses cover both density premises, the cooling channel, all choices of bath and unitary, energy conservation and the full output equality.",
+  "source_digest": "d1c1ad9a33fa38b4966271907c30cd8d2e14574f347bce28f1a685e336b5c116",
+  "target_id": "proposition"
+}
