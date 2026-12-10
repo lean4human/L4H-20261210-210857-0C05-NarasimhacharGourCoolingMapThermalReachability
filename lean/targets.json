@@ -24,6 +24,30 @@
           "value": "这个猜想询问冷却映射的可达性判据能否刻画有限维系统中精确低温热操作的可达性。反例揭示了有限热浴与系统由同一个能量守恒幺正算符演化时所受的额外约束。"
         }
       },
+      "review": {
+        "boundary_cases": "The system dimension zero has no trace-one state. Dimensions one and two are included, and all bath ground degeneracies are permitted.",
+        "correspondence": {
+          "conclusion": "For the given input and output there is a positive finite bath with arbitrary real energies and an energy-conserving unitary that realizes the same output exactly.",
+          "correspondence": "The universal and existential binders preserve the order of choices. Matrix units, the whole ground-space projector and the entrywise right partial trace give the stated operations.",
+          "definitions": "The definition in S2.A gives the diagonal and lowering Kraus operators. S1.B and equation (S2.1) supply the joint unitary, partial trace and low-temperature bath input.",
+          "hypotheses": "The system spectrum has distinct levels and distinct positive gaps. Both matrices are density matrices and a finite cooling Kraus family realizes their transition.",
+          "reviewer": "site-review-DI3BPv9O62KAz-bPyihHsbIB2yEuelq_L71NhLl8hjg",
+          "scope": "The equivalence follows from the targeted implication together with Observation S2.1. The target treats the normalized ground-space input as exact for finite baths.",
+          "source_statement": "Conjecture 1 in arXiv:1409.7740v3, Supplementary Section S2.F, p. S11, asks for equivalence with regard to feasibility of state transitions."
+        },
+        "dependencies": "The target uses Mathlib matrix notions. The relation to the source equivalence uses Observation S2.1. The fixed Trureturing theorem is cited separately for the disproof.",
+        "domains": "System and bath indices are finite, energies are real and the state and operator entries are complex. The bath dimension must be positive.",
+        "evidence": {
+          "audit_sha256": "b5209f4754a328894317316e8fb0d6691fae43cb8aad1eb5d82e4fe8d5263182",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a810618e9b3a2d16f429ebb8f188a4db4ce66e38d7ab86fc63e5dd32bf7b0064"
+        },
+        "nonvacuity": "An identity Kraus operator, a one-dimensional bath and the identity unitary witness the identity transition of every density matrix in positive dimension.",
+        "preparer": "site-publication-43a4a3cba992ea77926e3cb3d408ec58ffc95010",
+        "reviewer": "site-review-DI3BPv9O62KAz-bPyihHsbIB2yEuelq_L71NhLl8hjg",
+        "source_sha256": "d1c1ad9a33fa38b4966271907c30cd8d2e14574f347bce28f1a685e336b5c116",
+        "target_digest": "04ddb8cfc76b7601bd9e852c5ee4f896db380167be214ee2079e384c0e7094ed"
+      },
       "source": {
         "authors": [
           "Varun Narasimhachar",
@@ -35,7 +59,7 @@
         "revision": "43a4a3cba992ea77926e3cb3d408ec58ffc95010",
         "sha256": "d1c1ad9a33fa38b4966271907c30cd8d2e14574f347bce28f1a685e336b5c116"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "04ddb8cfc76b7601bd9e852c5ee4f896db380167be214ee2079e384c0e7094ed"
     }
   }
